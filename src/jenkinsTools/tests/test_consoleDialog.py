@@ -16,6 +16,23 @@ sys.path.append(str(parent_dir))
 from ux.consoleDialog import ConsoleDialog
 
 class TestConsoleDialog(unittest.TestCase):
+    def setUp(self):
+        # FIX: Use the already running application instance instead of creating a new one.
+        app = QApplication.instance()
+        if app:
+            self.app = app
+        else:
+            # Fallback for standalone runs where no instance exists yet.
+            self.app = QApplication(sys.argv)
+
+        self.dialog = ConsoleDialog()
+
+    def tearDown(self):
+        # Safely delete the dialog created for this test.
+        if hasattr(self, 'dialog'):
+            self.dialog.deleteLater()
+            del self.dialog
+    '''
     @classmethod
     def setUpClass(cls):
         # Initialize the QApplication
@@ -36,7 +53,7 @@ class TestConsoleDialog(unittest.TestCase):
     #def test_open_dialog(self):
     #    # Check if the dialog is open
     #    self.assertTrue(self.dialog.isVisible())
-
+    '''
     def test_append_html(self):
         # Append HTML to the console
         html = "Hello, World!"
