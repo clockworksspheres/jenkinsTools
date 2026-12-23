@@ -152,21 +152,15 @@ class pipelinesDialog(QDialog):
         action["user"] = self.ui.UsernameLineEdit.text()
         action["token"] = self.ui.tokenLineEdit.text()
 
-        if action["url"] and \
-           action["user"] and \
-           action["token"]:
-            print ("action acquired")
-        else:
-            raise ValueError("url, user and token fields required.")
+        if not action["url"] or not action["user"] or not action["token"]:
+            raise ValueError("url, user, and token fields are required.")
 
         if selected_text == "create":
             self.ui.MethodLabel.hide()
             self.ui.MethodComboBox.hide()
 
             action["method"] = self.ui.MethodComboBox.currentText()
-            # if action["method"] == "scm":
 
-            # if validateJobNameLineEdit(self.ui.jobNameLineEdit.text()):
             if self.ui.jobNameLineEdit.text():
                 action['job_name'] = self.ui.jobNameLineEdit.text()
             if self.ui.repoLineEdit.text():
@@ -179,8 +173,7 @@ class pipelinesDialog(QDialog):
                 action['credentials_id'] = self.ui.credsIdLineEdit.text()
             if self.ui.descriptionLineEdit.text():
                 action['description'] = self.ui.descriptionLineEdit.text()
-            #####
-            # Need to add to GUI???
+
             action['type'] = 'scm'
 
             print(str(action))
@@ -195,21 +188,10 @@ class pipelinesDialog(QDialog):
 
         elif selected_text == "run":
 
-            if self.ui.JobNameLineEdit_1.text():
-                action['job'] = self.ui.JobNameLineEdit_1.text()
-            else:
-                raise ValueError("job field required.")
+            if not self.ui.JobNameLineEdit_1.text():
+                raise ValueError("job field is required.")
 
-            """
-            action['follow'] = self.ui.followComboBox.currentText()
-            if self.ui.followComboBox.currentText() == "Yes":
-                action['follow'] = True
-            elif self.ui.followComboBox.currentText() == "No":
-                action['follow'] = False
-            else:
-                raise ValueError("follow variable out of bounds.")
-            """
-
+            action['job'] = self.ui.JobNameLineEdit_1.text()
             action['gui'] = True
 
             if self.ui.parametersLineEdit_1.text():
@@ -234,20 +216,11 @@ class pipelinesDialog(QDialog):
 
         elif selected_text == "check":
 
-            if self.ui.JobNameLineEdit_2.text():
-                action['job'] = self.ui.JobNameLineEdit_2.text()
-            else:
-                raise ValueError("job field required.")
+            if not self.ui.JobNameLineEdit_2.text():
+                raise ValueError("job field is required.")
+            action['job'] = self.ui.JobNameLineEdit_2.text()
             action['verbose'] = True
 
-            '''
-            if self.ui.followComboBox.currentText() == "Yes":
-                action['follow'] = True
-            elif self.ui.followComboBox.currentText() == "No":
-                action['follow'] = False
-            else:
-                raise ValueError("follow variable out of bounds.")
-            '''
             print(str(action))
 
             args = Namespace(**action)
@@ -255,23 +228,16 @@ class pipelinesDialog(QDialog):
             from JenkinsTools.CheckJenkinsPipelineRun import CheckJenkinsPipelineRun as checkPipeline
 
             ckpipeline = checkPipeline()
-            #ckpipeline.get_full_run(args)
             data = ckpipeline.check_run(args)
 
             self.ui.checkTextBrowser.append(json.dumps(data, indent=4))
-            '''
-            if args.get_full_run:
-                ckpipeline.get_full_run(args)
-            else:
-                ckpipeline.check_run(args)
-            '''
 
         elif selected_text == "get-config":
 
-            if self.ui.jobNameLineEdit_3.text():
-                action['job'] = self.ui.jobNameLineEdit_3.text()
-            else:
-                raise ValueError("job field required.")
+            if not self.ui.jobNameLineEdit_3.text():
+                raise ValueError("job field is required.")
+
+            action['job'] = self.ui.jobNameLineEdit_3.text()
 
             print(str(action))
 
@@ -280,19 +246,16 @@ class pipelinesDialog(QDialog):
             from JenkinsTools.ConfigJob import ConfigJob
 
             config_job = ConfigJob(args)
-            xml = "..."
             xml = config_job.cmd_get_config()
 
-            # use .setText(text) to erase and replace the text
-            # use .append(text) add more text
             self.ui.jobTextBrowser.setText(str(xml))
 
         elif selected_text == "set-config":
 
-            if self.ui.jobNameLineEdit_2.text():
-                action['job'] = self.ui.jobNameLineEdit_3.text()
-            else:
-                raise ValueError("job field required.")
+            if not self.ui.jobNameLineEdit_2.text():
+                raise ValueError("job field is required.")
+
+            action['job'] = self.ui.jobNameLineEdit_3.text()
 
             print(str(action))
 
@@ -304,7 +267,7 @@ class pipelinesDialog(QDialog):
             config_job.cmd_set_config()
 
         else:
-           print("not a valid combobox value")
+            print("not a valid combobox value")
 
     def handleActionComboBoxChange(self):
 
@@ -460,7 +423,7 @@ class pipelinesDialog(QDialog):
         if checked:
             # Show password (Normal makes text visible)
             # Use NoEcho if you strictly want it invisible but still "active"
-            line_edit.setEchoMode(QLineEdit.EchoMode.Normal) 
+            line_edit.setEchoMode(QLineEdit.EchoMode.Normal)
             toggle_action.setIcon(icon_hide)
         else:
             # Hide password
@@ -481,3 +444,4 @@ if __name__ == "__main__":
     dialog = pipelinesDialog()
     dialog.show()
     sys.exit(app.exec())
+
