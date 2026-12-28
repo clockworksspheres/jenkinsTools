@@ -15,6 +15,7 @@ sys.path.append(str(parent_dir))
 # Assuming consoleDialog is in a subdirectory named 'ui'
 from ux.consoleDialog import ConsoleDialog
 
+
 class TestConsoleDialog(unittest.TestCase):
     def setUp(self):
         # FIX: Use the already running application instance instead of creating a new one.
@@ -118,4 +119,5 @@ class TestConsoleDialog(unittest.TestCase):
 
 if __name__ == "__main__":
     import unittest
+    unittest.main()
 

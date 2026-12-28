@@ -174,7 +174,7 @@ class nodesDialog(QDialog):
         if selected_text == "Add":
             action["method"] = self.ui.MethodComboBox.currentText()
 
-            print(f"Method: {action["method"]}")
+            print(f"Method: {action['method']}")
 
             if action["method"] == "ssh":
                 action['name'] = self.ui.VmNameLineEdit.text()
